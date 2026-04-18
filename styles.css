@@ -212,6 +212,8 @@
       gap: 5px;
       cursor: pointer;
       padding: 4px;
+      background-color: transparent;
+      
     }
     .hamburger span {
       display: block;
@@ -229,7 +231,7 @@
       .nav-links {
         display: none;
         position: fixed;
-        top: 64px; left: 0; right: 0;
+        top: 60px; left: 0; right: 0;
         background: var(--navy);
         flex-direction: column;
         padding: 32px 24px;
@@ -1232,3 +1234,6 @@
       width: 100%;
       height: auto;
     }
+
+
+    
