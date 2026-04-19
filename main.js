@@ -97,6 +97,7 @@ window.addEventListener('scroll', () => {
 // ——————————————————————————————————
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
+const MOBILE_BREAKPOINT = 768;
 
 hamburger.addEventListener('click', () => {
   const isOpen = navLinks.classList.toggle('open');
@@ -113,6 +114,15 @@ navLinks.querySelectorAll('a').forEach(link => {
   });
 });
 
+// Close mobile nav automatically when scrolling
+window.addEventListener('scroll', () => {
+  if (window.innerWidth <= MOBILE_BREAKPOINT && navLinks.classList.contains('open')) {
+    navLinks.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }
+}, { passive: true });
+
 
 // ——————————————————————————————————
 // 3. SCROLL REVEAL using IntersectionObserver
@@ -122,10 +132,7 @@ const revealEls = document.querySelectorAll('.reveal');
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target); // fire once
-      }
+      entry.target.classList.toggle('visible', entry.isIntersecting);
     });
   },
   { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
