@@ -36,6 +36,7 @@
         <ul class="nav-links" id="navLinks" role="list">
           <li><a href="#sobre">Sobre mí</a></li>
           <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proceso">Cómo trabajo</a></li>
           <li><a href="#galeria">Trabajos</a></li>
           <li><a href="#testimonios">Clientes</a></li>
           <li><a href="#contacto" class="nav-cta">Pide presupuesto</a></li>
@@ -120,10 +121,13 @@
     </div>
   </section>
 
-  <!-- Wave divider -->
+  <!-- Wave divider: top fill = hero bg, bottom = sobre bg -->
   <div class="divider-wave" aria-hidden="true">
-    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-      <path d="M0,40 C360,80 1080,0 1440,40 L1440,0 L0,0 Z" fill="#0d1b2a"/>
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <!-- Background rectangle in warm-white so the wave "sits" on it -->
+      <rect width="1440" height="80" fill="#faf8f5"/>
+      <!-- Wave shape in navy hero color on top -->
+      <path d="M0,0 L1440,0 L1440,40 C1080,80 360,0 0,40 Z" fill="#0d1b2a"/>
     </svg>
   </div>
 
@@ -202,6 +206,48 @@
           <a href="#contacto" class="btn btn-primary">Contactar ahora</a>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+    <!-- ==============================
+       CÓMO TRABAJO
+  ============================== -->
+  <section id="proceso" class="proceso-section" aria-label="Cómo trabajo">
+    <div class="container">
+      <div class="proceso-header reveal">
+        <span class="section-tag">Sin sorpresas</span>
+        <h2 class="section-title">¿Cómo trabajamos juntos?</h2>
+        <p class="section-subtitle">Un proceso claro y transparente desde el primer contacto hasta la entrega final.</p>
+      </div>
+      <div class="proceso-steps">
+        <div class="proceso-step reveal reveal-delay-1">
+          <div class="paso-num" aria-hidden="true">01</div>
+          <div class="paso-icon" aria-hidden="true">📞</div>
+          <h3 class="paso-title">Me cuentas tu proyecto</h3>
+          <p class="paso-desc">Llámame, escríbeme por WhatsApp o rellena el formulario. En menos de 24 horas te llamo para conocer tu necesidad.</p>
+        </div>
+        <div class="proceso-connector" aria-hidden="true"></div>
+        <div class="proceso-step reveal reveal-delay-2">
+          <div class="paso-num" aria-hidden="true">02</div>
+          <div class="paso-icon" aria-hidden="true">📋</div>
+          <h3 class="paso-title">Presupuesto detallado</h3>
+          <p class="paso-desc">Visito tu hogar, evalúo el trabajo y te entrego un presupuesto claro y desglosado. Sin letra pequeña.</p>
+        </div>
+        <div class="proceso-connector" aria-hidden="true"></div>
+        <div class="proceso-step reveal reveal-delay-3">
+          <div class="paso-num" aria-hidden="true">03</div>
+          <div class="paso-icon" aria-hidden="true">🔨</div>
+          <h3 class="paso-title">Ejecutamos la reforma</h3>
+          <p class="paso-desc">Trabajo con puntualidad y respeto total por tu espacio. Te informo del avance en todo momento.</p>
+        </div>
+        <div class="proceso-connector" aria-hidden="true"></div>
+        <div class="proceso-step reveal reveal-delay-4">
+          <div class="paso-num" aria-hidden="true">04</div>
+          <div class="paso-icon" aria-hidden="true">🏡</div>
+          <h3 class="paso-title">Entrega y garantía</h3>
+          <p class="paso-desc">Revisamos juntos el resultado. Si algo no es perfecto, lo soluciono. Tu satisfacción es mi garantía.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -373,7 +419,7 @@
   </section>
 
   <!-- ==============================
-       TESTIMONIOS
+       TESTIMONIOS (CAROUSEL)
   ============================== -->
   <section id="testimonios" aria-label="Testimonios de clientes">
     <div class="container">
@@ -384,69 +430,109 @@
         <p class="section-subtitle">La confianza de mis clientes es mi mejor carta de presentación.</p>
       </div>
 
-      <div class="testimonios-grid">
+      <div class="carousel-wrapper" role="region" aria-label="Carrusel de testimonios">
 
-        <!-- Testimonial 1 -->
-        <article class="testimonial-card reveal reveal-delay-1">
-          <div class="quote-mark" aria-hidden="true">"</div>
-          <div class="stars" aria-label="5 de 5 estrellas" role="img">
-            ★★★★★
-          </div>
-          <p class="testimonial-text">
-            "Juan reformó por completo nuestro baño en tiempo récord. Trato impecable, muy
-            puntual y el resultado superó todas nuestras expectativas. Sin duda lo recomendaría
-            a cualquier persona de confianza."
-          </p>
-          <div class="testimonial-author">
-            <div class="author-avatar avatar-1" aria-hidden="true">M</div>
-            <div>
-              <div class="author-name">María García</div>
-              <div class="author-location">📍 Madrid</div>
+        <div class="carousel-track" id="carouselTrack">
+
+          <!-- Testimonial 1 -->
+          <article class="testimonial-card" aria-label="Testimonio de María García">
+            <div class="quote-mark" aria-hidden="true">"</div>
+            <div class="stars" aria-label="5 de 5 estrellas" role="img">★★★★★</div>
+            <p class="testimonial-text">
+              "Juan reformó por completo nuestro baño en tiempo récord. Trato impecable, muy
+              puntual y el resultado superó todas nuestras expectativas. Sin duda lo recomendaría."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar avatar-1" aria-hidden="true">M</div>
+              <div>
+                <div class="author-name">María García</div>
+                <div class="author-location">📍 Madrid</div>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Testimonial 2 -->
-        <article class="testimonial-card reveal reveal-delay-2">
-          <div class="quote-mark" aria-hidden="true">"</div>
-          <div class="stars" aria-label="5 de 5 estrellas" role="img">
-            ★★★★★
-          </div>
-          <p class="testimonial-text">
-            "Contraté a Juan para pintar toda la vivienda antes de mudarnos. Profesionalidad
-            total desde el primer momento, los presupuestos claros y el acabado perfecto.
-            ¡Repetiré sin dudarlo!"
-          </p>
-          <div class="testimonial-author">
-            <div class="author-avatar avatar-2" aria-hidden="true">C</div>
-            <div>
-              <div class="author-name">Carlos Martínez</div>
-              <div class="author-location">📍 Alcalá de Henares</div>
+          <!-- Testimonial 2 -->
+          <article class="testimonial-card" aria-label="Testimonio de Carlos Martínez">
+            <div class="quote-mark" aria-hidden="true">"</div>
+            <div class="stars" aria-label="5 de 5 estrellas" role="img">★★★★★</div>
+            <p class="testimonial-text">
+              "Contraté a Juan para pintar toda la vivienda antes de mudarnos. Profesionalidad
+              total desde el primer momento, presupuestos claros y acabado perfecto. ¡Repetiré!"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar avatar-2" aria-hidden="true">C</div>
+              <div>
+                <div class="author-name">Carlos Martínez</div>
+                <div class="author-location">📍 Alcalá de Henares</div>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Testimonial 3 -->
-        <article class="testimonial-card reveal reveal-delay-3">
-          <div class="quote-mark" aria-hidden="true">"</div>
-          <div class="stars" aria-label="5 de 5 estrellas" role="img">
-            ★★★★★
-          </div>
-          <p class="testimonial-text">
-            "Tuvimos una fuga de agua un sábado y Juan atendió la urgencia en horas. Muy
-            eficiente y honesto con el precio. Ha resuelto también varios arreglos en casa
-            con resultados excelentes."
-          </p>
-          <div class="testimonial-author">
-            <div class="author-avatar avatar-3" aria-hidden="true">A</div>
-            <div>
-              <div class="author-name">Ana López</div>
-              <div class="author-location">📍 Arganda del Rey</div>
+          <!-- Testimonial 3 -->
+          <article class="testimonial-card" aria-label="Testimonio de Ana López">
+            <div class="quote-mark" aria-hidden="true">"</div>
+            <div class="stars" aria-label="5 de 5 estrellas" role="img">★★★★★</div>
+            <p class="testimonial-text">
+              "Tuvimos una fuga de agua un sábado y Juan atendió la urgencia en horas. Muy
+              eficiente y honesto con el precio. Ha resuelto también varios arreglos en casa."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar avatar-3" aria-hidden="true">A</div>
+              <div>
+                <div class="author-name">Ana López</div>
+                <div class="author-location">📍 Arganda del Rey</div>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-      </div>
+          <!-- Testimonial 4 -->
+          <article class="testimonial-card" aria-label="Testimonio de Roberto Sánchez">
+            <div class="quote-mark" aria-hidden="true">"</div>
+            <div class="stars" aria-label="5 de 5 estrellas" role="img">★★★★★</div>
+            <p class="testimonial-text">
+              "Reforma integral del salón y la cocina. Coordinó todo perfectamente, cumplió
+              los plazos y el precio fue exactamente el presupuestado. Muy recomendable."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar avatar-4" aria-hidden="true">R</div>
+              <div>
+                <div class="author-name">Roberto Sánchez</div>
+                <div class="author-location">📍 Getafe</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Testimonial 5 -->
+          <article class="testimonial-card" aria-label="Testimonio de Laura Fernández">
+            <div class="quote-mark" aria-hidden="true">"</div>
+            <div class="stars" aria-label="5 de 5 estrellas" role="img">★★★★★</div>
+            <p class="testimonial-text">
+              "Instaló el suelo nuevo de toda la casa con una precisión increíble. Rápido,
+              limpio y con mucho cuidado. El resultado es espectacular."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar avatar-5" aria-hidden="true">L</div>
+              <div>
+                <div class="author-name">Laura Fernández</div>
+                <div class="author-location">📍 Rivas-Vaciamadrid</div>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /carousel-track -->
+
+        <!-- Controls -->
+        <div class="carousel-controls" aria-label="Controles del carrusel">
+          <button class="carousel-btn" id="carouselPrev" aria-label="Testimonio anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Seleccionar testimonio"></div>
+          <button class="carousel-btn" id="carouselNext" aria-label="Testimonio siguiente">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+      </div><!-- /carousel-wrapper -->
     </div>
   </section>
 
@@ -688,6 +774,96 @@
   </div>
 
  <script src="main.js"></script>
+ <script>
+    // ——————————————————————————————————
+    // CAROUSEL DE TESTIMONIOS
+    // ——————————————————————————————————
+    (function() {
+      const track   = document.getElementById('carouselTrack');
+      const prevBtn = document.getElementById('carouselPrev');
+      const nextBtn = document.getElementById('carouselNext');
+      const dotsEl  = document.getElementById('carouselDots');
+
+      if (!track) return;
+
+      const cards = Array.from(track.querySelectorAll('.testimonial-card'));
+      let current = 0;
+      let autoTimer;
+
+      // How many cards are visible at once?
+      function visibleCount() {
+        if (window.innerWidth <= 560) return 1;
+        if (window.innerWidth <= 900) return 2;
+        return 3;
+      }
+
+      // Build dots
+      function buildDots() {
+        dotsEl.innerHTML = '';
+        const total = cards.length - visibleCount() + 1;
+        for (let i = 0; i < total; i++) {
+          const d = document.createElement('button');
+          d.className = 'carousel-dot' + (i === current ? ' active' : '');
+          d.setAttribute('aria-label', `Ir al testimonio ${i + 1}`);
+          d.setAttribute('role', 'tab');
+          d.addEventListener('click', () => goTo(i));
+          dotsEl.appendChild(d);
+        }
+      }
+
+      function updateDots() {
+        dotsEl.querySelectorAll('.carousel-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === current);
+        });
+      }
+
+      function goTo(index) {
+        const total = cards.length - visibleCount() + 1;
+        current = Math.max(0, Math.min(index, total - 1));
+
+        // Calculate card width + gap
+        const cardEl    = cards[0];
+        const gap       = 28;
+        const cardWidth = cardEl.offsetWidth + gap;
+        track.style.transform = `translateX(-${current * cardWidth}px)`;
+
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current >= total - 1;
+        updateDots();
+      }
+
+      prevBtn.addEventListener('click', () => { resetAuto(); goTo(current - 1); });
+      nextBtn.addEventListener('click', () => { resetAuto(); goTo(current + 1); });
+
+      // Auto-advance every 5s
+      function startAuto() {
+        autoTimer = setInterval(() => {
+          const total = cards.length - visibleCount() + 1;
+          goTo(current >= total - 1 ? 0 : current + 1);
+        }, 5000);
+      }
+      function resetAuto() { clearInterval(autoTimer); startAuto(); }
+
+      // Swipe support (touch)
+      let touchStartX = 0;
+      track.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) { resetAuto(); goTo(current + (dx < 0 ? 1 : -1)); }
+      }, { passive: true });
+
+      // Re-init on resize
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => { buildDots(); goTo(current); }, 150);
+      });
+
+      buildDots();
+      goTo(0);
+      startAuto();
+    })();
+  </script>
 
 </body>
 </html>
