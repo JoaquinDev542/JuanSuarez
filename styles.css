@@ -682,25 +682,46 @@ nav.scrolled {
 }
 
 @media (max-width: 768px) {
+  /* ── Sobre mí — mobile: misma jerarquía que desktop ── */
+  #sobre { padding: 72px 0; }
+
   .sobre-grid {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 36px;
+  }
+
+  /* Imagen: ancho completo con la misma proporción 3/4 del desktop */
+  .sobre-img-wrap {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  /* Pseudo-element decorativo: comprimido para que no sobresalga */
+  .sobre-img-wrap::before {
+    top: 10px;
+    left: -10px;
+    opacity: 0.2;
   }
 
   .sobre-img {
-    aspect-ratio: 4/3;
-    max-width: 400px;
-    margin: 0 auto;
+    aspect-ratio: 4/4;
+    width: 100%;
+    max-width: 100%;
+    border-radius: var(--radius-lg);
+    margin: 0;
   }
 
-  .sobre-img-wrap {
-    max-width: 400px;
-    margin: 0 auto;
-  }
-
+  /* Badge: posición idéntica a desktop pero ajustada para móvil */
   .sobre-badge-wrap {
-    right: 0;
+    top: 16px;
+    right: 10px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
   }
+
+  .sobre-badge-wrap .num { font-size: 1.6rem; }
+  .sobre-badge-wrap .label { font-size: 0.7rem; }
 }
 
 /* ========================================
@@ -1459,14 +1480,83 @@ footer {
 }
 
 @media (max-width: 560px) {
+  footer {
+    padding: 40px 0 24px;
+  }
+
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 20px;
+    margin-bottom: 32px;
+  }
+
+  /* Brand ocupa las 2 columnas arriba */
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-desc {
+    max-width: 100%;
+  }
+
+  /* Títulos de columna más pequeños */
+  .footer-col h4 {
+    font-size: 0.76rem;
+    margin-bottom: 14px;
+  }
+
+  /* Items de lista más compactos */
+  .footer-col ul li {
+    margin-bottom: 8px;
+  }
+
+  .footer-col ul li a,
+  .footer-col ul li {
+    font-size: 0.82rem;
   }
 
   .footer-bottom {
     flex-direction: column;
     text-align: center;
+    padding-top: 20px;
   }
+
+  .footer-bottom p {
+    font-size: 0.75rem;
+  }
+}
+
+/* ── Imagen real hero ── */
+.hero-img-placeholder {
+  overflow: hidden;
+}
+
+.hero-real-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: inherit;
+}
+
+/* ── Imagen real sobre mí ── */
+.sobre-img {
+  overflow: hidden;
+}
+
+.sobre-real-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  border-radius: inherit;
+  transition: transform 0.6s ease;
+}
+
+.sobre-img-wrap:hover .sobre-real-img {
+  transform: scale(1.03);
 }
 
 /* ========================================
@@ -1751,6 +1841,7 @@ footer {
   .proceso-steps {
     flex-direction: column;
     align-items: center;
+    gap: 2rem;
   }
 
   .proceso-step {
