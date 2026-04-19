@@ -133,10 +133,148 @@ const revealObserver = new IntersectionObserver(
 
 revealEls.forEach(el => revealObserver.observe(el));
 
+// ============================================================
+// 4. LIGHTBOX — visor con carrusel por trabajo
+// ============================================================
+(function initLightbox() {
 
-// ——————————————————————————————————
-// 4. CONTACT FORM VALIDATION
-// ——————————————————————————————————
+  /* ── Elementos del DOM ── */
+  const lightbox      = document.getElementById('lightbox');
+  const overlay       = document.getElementById('lightboxOverlay');
+  const closeBtn      = document.getElementById('lightboxClose');
+  const prevBtn       = document.getElementById('lightboxPrev');
+  const nextBtn       = document.getElementById('lightboxNext');
+  const img           = document.getElementById('lightboxImg');
+  const loader        = document.getElementById('lightboxLoader');
+  const dotsWrap      = document.getElementById('lightboxDots');
+  const counter       = document.getElementById('lightboxCounter');
+  const titleEl       = document.getElementById('lightboxTitle');
+  const categoryEl    = document.getElementById('lightboxCategory');
+
+  /* ── Estado ── */
+  let images  = [];   // array de URLs del trabajo activo
+  let current = 0;    // índice de la imagen activa
+
+  /* ── Abrir lightbox ── */
+  function open(item) {
+    const raw = item.dataset.lightboxImages || '';
+    images  = raw.split(',').map(s => s.trim()).filter(Boolean);
+    current = 0;
+
+    titleEl.textContent    = item.dataset.lightboxTitle    || '';
+    categoryEl.textContent = item.dataset.lightboxCategory || '';
+
+    buildDots();
+    loadImage(current);
+
+    lightbox.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+
+    // rAF doble: asegura que el hidden se elimina antes de añadir la clase
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      lightbox.classList.add('is-open');
+    }));
+
+    closeBtn.focus();
+  }
+
+  /* ── Cerrar lightbox ── */
+  function close() {
+    lightbox.classList.remove('is-open');
+    lightbox.addEventListener('transitionend', function handler() {
+      lightbox.setAttribute('hidden', '');
+      lightbox.removeEventListener('transitionend', handler);
+    });
+    document.body.style.overflow = '';
+  }
+
+  /* ── Cargar imagen con fade ── */
+  function loadImage(index) {
+    const src = images[index];
+    if (!src) return;
+
+    img.classList.add('is-fading');
+    loader.classList.add('is-loading');
+
+    const tmp = new Image();
+    tmp.onload = () => {
+      img.src = src;
+      img.alt = titleEl.textContent + ' — imagen ' + (index + 1);
+      img.classList.remove('is-fading');
+      loader.classList.remove('is-loading');
+      updateUI();
+    };
+    tmp.onerror = () => {
+      img.classList.remove('is-fading');
+      loader.classList.remove('is-loading');
+    };
+    tmp.src = src;
+  }
+
+  /* ── Construir dots ── */
+  function buildDots() {
+    dotsWrap.innerHTML = '';
+    images.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.className = 'lightbox-dot' + (index === current ? ' active' : '');
+      dot.setAttribute('data-index', index);
+      dot.setAttribute('aria-label', `Imagen ${index + 1} de ${images.length}`);
+      dotsWrap.appendChild(dot);
+    });
+  }
+
+  /* ── Actualizar UI ── */
+  function updateUI() {
+    counter.textContent = `${current + 1} / ${images.length}`;
+    dotsWrap.querySelectorAll('.lightbox-dot').forEach((dot, index) => {
+      dot.classList.toggle('active', index === current);
+    });
+  }
+
+  /* ── Eventos ── */
+  document.addEventListener('click', (e) => {
+    const item = e.target.closest('.galeria-item');
+    if (item) {
+      open(item);
+    }
+  });
+
+  closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', close);
+
+  prevBtn.addEventListener('click', () => {
+    current = (current - 1 + images.length) % images.length;
+    loadImage(current);
+  });
+
+  nextBtn.addEventListener('click', () => {
+    current = (current + 1) % images.length;
+    loadImage(current);
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') {
+      current = (current - 1 + images.length) % images.length;
+      loadImage(current);
+    } else if (e.key === 'ArrowRight') {
+      current = (current + 1) % images.length;
+      loadImage(current);
+    }
+  });
+
+  // Dots navigation
+  dotsWrap.addEventListener('click', (e) => {
+    if (e.target.matches('.lightbox-dot')) {
+      const index = parseInt(e.target.dataset.index);
+      current = index;
+      loadImage(current);
+    }
+  });
+
+})();
 const form = document.getElementById('contactForm');
 const formSuccess = document.getElementById('formSuccess');
 
