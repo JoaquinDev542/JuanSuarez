@@ -329,6 +329,7 @@ nav.scrolled {
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);
+    padding: 20px 0px;
   }
 
   .nav-links a {
